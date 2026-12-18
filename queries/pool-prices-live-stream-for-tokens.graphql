@@ -1,0 +1,31 @@
+subscription ($tokens: [String!]) {
+  EVM(network: base) {
+    DEXPoolSlippages(
+      where: {
+        Price: {
+          SlippageBasisPoints: {in: [0, 10]}
+          Pool: {
+            CurrencyA: {SmartContract: {in: $tokens}}
+            CurrencyB: {SmartContract: {in: $tokens}}
+          }
+        }
+      }
+    ) {
+      Block { Number Time }
+      Transaction { Index }
+      Log { Index }
+      Price {
+        SlippageBasisPoints
+        AtoB { Price MaxAmountIn MinAmountOut MaxAmountInInUSD }
+        BtoA { Price MaxAmountIn MinAmountOut MaxAmountInInUSD }
+        Pool {
+          SmartContract
+          PoolId
+          CurrencyA { SmartContract Symbol }
+          CurrencyB { SmartContract Symbol }
+        }
+        Dex { ProtocolName }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+query ($tokens: [String!]) {
+  EVM(network: base) {
+    DEXPoolSlippages(
+      limit: {count: 1000}
+      limitBy: {by: [Price_Pool_SmartContract, Price_Pool_PoolId, Price_SlippageBasisPoints], count: 1}
+      orderBy: [{descending: Block_Number}, {descending: Transaction_Index}, {descending: Log_Index}]
+      where: {
+        Price: {
+          SlippageBasisPoints: {in: [0, 10]}
+          Pool: {
+            CurrencyA: {SmartContract: {in: $tokens}}
+            CurrencyB: {SmartContract: {in: $tokens}}
+          }
+        }
+      }
+    ) {
+      Block { Number Time }
+      Transaction { Index }
+      Log { Index }
+      Price {
+        SlippageBasisPoints
+        AtoB { Price MaxAmountIn MinAmountOut MaxAmountInInUSD }
+        BtoA { Price MaxAmountIn MinAmountOut MaxAmountInInUSD }
+        Pool {
+          SmartContract
+          PoolId
+          CurrencyA { SmartContract Symbol }
+          CurrencyB { SmartContract Symbol }
+        }
+        Dex { ProtocolName }
+      }
+    }
+  }
+}

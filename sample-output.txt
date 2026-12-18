@@ -1,0 +1,124 @@
+Real output from 18 December 2026 (UTC). Long listings are cut with a line of dots.
+
+== One pair, every pool ==
+
+$ python3 gapscan.py pair 0x4200000000000000000000000000000000000006 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+WETH/USDC, 196 pools, block 71918959
+dex                    pool                              price    fee %      sell0 USD      sell1 USD
+uniswap_v3             0x6c56..1372                  1431.1594    0.300        223,576        223,226
+aerodrome_slipstream   0x4a7a..366c                   1430.453    0.038        105,480        103,950
+aerodrome_slipstream   0x2a43..bc24                  1430.3285    0.051         41,579         39,927
+uniswap_v3             0xd0b5..f224                  1430.3042    0.050          7,857          8,416
+pancake_swap_v3        0x72ab..2d38                       1430    0.010          4,360          3,648
+aerodrome_slipstream   0xb2cc..dc59                  1430.1969    0.018          1,298          1,226
+uniswap_v3             0xb4cb..00e5                  1430.0978    0.010            827            953
+uniswap_v3             0x0b1c..2d69                  1427.5042    1.000            456            421
+pancake_swap_v3        0xb775..4eaf                  1430.3312    0.050            391            374
+uniswap_v4             0x4985..2b2b #4cd11e          1432.0112    0.194            353            291
+aerodrome_slipstream   0x3fe0..392a                   1430.367    0.025            332            302
+uniswap_v4             0x4985..2b2b #1d8c55          1430.4478    0.350            322            320
+uniswap_v2             0x88a4..bb9c                  1431.1185    0.300            260            260
+aerodrome_slipstream   0x56ae..e7ef                  1441.0193    2.000            155            136
+uniswap_v3             0x5771..80d2                  1430.3198    0.050            107            104
+aerodrome_v2           0xcdac..5c43                  1434.0372    0.300             91             91
+uniswap_v4             0x4985..2b2b #73264d          1435.1709    0.400              0             24
+solidly_v3             0x551a..221b                  1430.2128    0.025             17             16
+uniswap_v2             0xe5ca..dd02                  1430.2145    0.300             13             13
+topaz_slipstream       0x9dd3..c135                  1430.1711    0.020             13             13
+uniswap_v4             0x4985..2b2b #a40996          1439.4827    0.051              0              4
+uniswap_v2             0xab06..9fdb                  1430.8069    0.300              4              4
+aerodrome_slipstream   0xdbc6..30f1                  1429.9957    0.008              3              3
+uniswap_v4             0x4985..2b2b #eee38f          1425.8934    0.590              3              3
+aerodrome_v2           0x3548..5f16                  1429.9608    0.050              2              2
+uniswap_v3             0x607a..6039                  1432.0684    0.134              2              2
+uniswap_v2             0x3099..6ce1                  1430.7811    0.300              1              1
+...
+best route: buy on pancake_swap_v3 0x72ab..2d38, sell on aerodrome_slipstream 0x3fe0..392a, -0.0093% after fees, size $332 -> no gap
+
+== Live, every pool on Base ==
+
+$ python3 gapscan.py live --minutes 10
+loading the last 10 minutes of pool state...
+1354 pools loaded, 1 gaps open. Streaming.
+06:12:26 OPEN   WETH/USDC            0.0033%  $923       buy uniswap_v3 0xb4cb..00e5  sell aerodrome_slipstream 0xb2cc..dc59
+06:12:26 CLOSE  WETH/USDC          after 1 blocks, peak 0.0033%
+06:12:38 OPEN   WETH/cbBTC           0.0007%  $102       buy aerodrome_slipstream 0xec3c..74c2  sell aerodrome_slipstream 0x22ae..91d5
+06:12:43 CLOSE  WETH/cbBTC         after 28 blocks, peak 0.0077%
+06:13:08 OPEN   EURC/USDC            0.0015%  $112       buy uniswap_v3 0x3cef..736d  sell aerodrome_slipstream 0xc5e5..48c1
+06:13:12 CLOSE  EURC/USDC          after 24 blocks, peak 0.0015%
+06:13:33 OPEN   WETH/cbBTC           0.0002%  $750       buy aerodrome_slipstream 0xec3c..74c2  sell uniswap_v3 0xffcc..f8a7
+06:13:34 CLOSE  WETH/cbBTC         after 9 blocks, peak 0.0002%
+06:13:39 OPEN   WETH/USDC            0.0002%  $301       buy aerodrome_slipstream 0x3fe0..392a  sell pancake_swap_v3 0x72ab..2d38
+06:13:42 CLOSE  WETH/USDC          after 14 blocks, peak 0.0002%
+06:14:07 OPEN   USDC/ANTc            0.0127%  $110       buy aerodrome_slipstream 0x599c..ed15  sell uniswap_v4 0x4985..2b2b #90054b
+06:14:34 OPEN   EURC/USDC            0.0037%  $112       buy uniswap_v3 0x3cef..736d  sell aerodrome_slipstream 0xc5e5..48c1
+06:14:37 OPEN   WETH/USDC            0.0065%  $749       buy uniswap_v3 0xb4cb..00e5  sell pancake_swap_v3 0x72ab..2d38
+06:14:37 CLOSE  WETH/USDC          after 1 blocks, peak 0.0065%
+06:14:40 OPEN   WETH/USDC            0.0017%  $299       buy aerodrome_slipstream 0x3fe0..392a  sell pancake_swap_v3 0x72ab..2d38
+06:14:40 CLOSE  WETH/USDC          after 1 blocks, peak 0.0017%
+06:14:51 OPEN   WETH/USDC            0.0035%  $353       buy pancake_swap_v3 0xb775..4eaf  sell pancake_swap_v3 0x72ab..2d38
+06:14:51 CLOSE  WETH/USDC          after 3 blocks, peak 0.0076%
+06:14:52 OPEN   WETH/USDC            0.0057%  $315       buy aerodrome_slipstream 0x3fe0..392a  sell uniswap_v3 0xb4cb..00e5
+06:14:52 OPEN   USDC/cbBTC           0.0054%  $657       buy pancake_swap_v3 0xb94b..b3df  sell uniswap_v4 0x4985..2b2b #12d76c
+06:14:56 CLOSE  USDC/cbBTC         after 18 blocks, peak 0.0206%
+06:15:00 CLOSE  WETH/USDC          after 40 blocks, peak 0.0072%
+06:15:03 CLOSE  USDC/ANTc          after 283 blocks, peak 0.0263%
+06:15:07 OPEN   WETH/USDC            0.0053%  $1,380     buy pancake_swap_v3 0x72ab..2d38  sell aerodrome_slipstream 0xb2cc..dc59
+06:15:08 CLOSE  WETH/USDC          after 2 blocks, peak 0.0053%
+06:15:29 OPEN   WETH/cbBTC           0.0010%  $591       buy pancake_swap_v3 0xc211..b3f3  sell aerodrome_slipstream 0x7c74..efa9
+06:15:29 CLOSE  WETH/cbBTC         after 1 blocks, peak 0.0010%
+06:15:44 OPEN   WETH/USDC            0.0015%  $293       buy aerodrome_slipstream 0x3fe0..392a  sell uniswap_v3 0xb4cb..00e5
+06:15:48 OPEN   WETH/cbBTC           0.0025%  $788       buy pancake_swap_v3 0xc211..b3f3  sell uniswap_v3 0xffcc..f8a7
+...
+
+43574 rows in 600 s (73 a second), 2800 blocks, median delay 0.3 s behind the block time
+30.0 MB received, 0.18 GB an hour at this rate
+window: 0.17 hours
+  min size     gaps  per hour   pairs  median open    one block   median %    gross USD
+      $100       69     413.9       9        1.3 s          26%     0.0071            7
+
+== Live, three tokens (WETH, USDC, cbBTC) ==
+
+$ python3 gapscan.py live --minutes 10 --tokens 0x4200000000000000000000000000000000000006,0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913,0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf
+loading the last 10 minutes of pool state...
+70 pools loaded, 0 gaps open. Streaming.
+06:09:42 OPEN   WETH/cbBTC           0.0002%  $554       buy aerodrome_slipstream 0x7c74..efa9  sell aerodrome_slipstream 0xec3c..74c2
+06:10:11 CLOSE  WETH/cbBTC         after 145 blocks, peak 0.0168%
+06:10:39 OPEN   WETH/cbBTC           0.0027%  $104       buy aerodrome_slipstream 0xec3c..74c2  sell aerodrome_slipstream 0x22ae..91d5
+06:11:54 OPEN   WETH/USDC            0.0206%  $314       buy aerodrome_slipstream 0x3fe0..392a  sell aerodrome_slipstream 0xb2cc..dc59
+06:11:55 CLOSE  WETH/USDC          after 7 blocks, peak 0.0206%
+06:12:18 CLOSE  WETH/cbBTC         after 495 blocks, peak 0.0062%
+06:12:38 OPEN   WETH/cbBTC           0.0007%  $102       buy aerodrome_slipstream 0xec3c..74c2  sell aerodrome_slipstream 0x22ae..91d5
+06:12:43 CLOSE  WETH/cbBTC         after 28 blocks, peak 0.0077%
+06:13:33 OPEN   WETH/cbBTC           0.0002%  $750       buy aerodrome_slipstream 0xec3c..74c2  sell uniswap_v3 0xffcc..f8a7
+06:13:34 CLOSE  WETH/cbBTC         after 9 blocks, peak 0.0002%
+06:13:39 OPEN   WETH/USDC            0.0002%  $301       buy aerodrome_slipstream 0x3fe0..392a  sell pancake_swap_v3 0x72ab..2d38
+...
+
+7806 rows in 602 s (13 a second), 1344 blocks, median delay 0.4 s behind the block time
+5.4 MB received, 0.03 GB an hour at this rate
+window: 0.17 hours
+  min size     gaps  per hour   pairs  median open    one block   median %    gross USD
+      $100       40     239.4       3        1.8 s          23%     0.0063            4
+
+== Replay of two hours, four size filters ==
+
+$ python3 gapscan.py replay --since 2026-12-17T10:00:00Z --till 2026-12-17T12:00:00Z --min-usd 1,100,1000,10000
+  at 2026-12-17T09:00:00Z, 1 rows, 1 pools
+  at 2026-12-17T10:00:00Z, 265855 rows, 4485 pools
+  at 2026-12-17T11:00:00Z, 551306 rows, 6392 pools
+rows 830144, pools 8258, pairs 6629, pairs with 2+ pools 609, skipped rows 0, block time 0.20 s, took 79 s
+window: 2.00 hours
+  min size     gaps  per hour   pairs  median open    one block   median %    gross USD
+        $1     2228    1114.0     119        5.8 s          17%     0.0397           33
+      $100     1486     743.0      29        0.8 s          35%     0.0108          195
+     $1000      416     208.0       8        0.6 s          44%     0.0053          325
+    $10000      151      75.5       3        0.8 s          32%     0.0036          294
+gaps written to gaps.csv
+
+== Summary of a saved gap file ==
+
+$ python3 gapscan.py stats gaps-2026-12-17.csv --hours 24
+window: 24.00 hours
+  min size     gaps  per hour   pairs  median open    one block   median %    gross USD
+      $100    14967     623.6      48        0.8 s          35%     0.0091        1,475

@@ -1,0 +1,20 @@
+query ($pools: [String!], $from: String!, $to: String!) {
+  EVM(network: base) {
+    DEXTrades(
+      limit: {count: 50}
+      orderBy: [{ascending: Block_Number}, {ascending: Transaction_Index}]
+      where: {
+        Block: {Number: {ge: $from, le: $to}}
+        Trade: {Dex: {SmartContract: {in: $pools}}}
+      }
+    ) {
+      Block { Number Time }
+      Transaction { Hash From Index }
+      Trade {
+        Dex { ProtocolName SmartContract }
+        Buy { Amount AmountInUSD Currency { Symbol } }
+        Sell { Amount Currency { Symbol } }
+      }
+    }
+  }
+}

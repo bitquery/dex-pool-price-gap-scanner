@@ -1,0 +1,6 @@
+.env
+*.key
+__pycache__/
+venv/
+.DS_Store
+gaps.csv
