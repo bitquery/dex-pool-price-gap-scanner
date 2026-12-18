@@ -80,5 +80,5 @@ Real output from 18 December 2026 is in [sample-output.txt](sample-output.txt). 
 - The gap is measured at the spot price. A real trade moves the price, so the `gross_usd` column is an upper bound before price impact and gas.
 - Only DEX protocols that have a pool price table are covered. On the test day those were Uniswap v2, v3 and v4, Aerodrome v2 and Slipstream, PancakeSwap v3 and Infinity, Solidly v3 and Topaz.
 - It does not check whether a token taxes transfers or blocks sells. A gap that stays open for minutes is a reason to look at the token, not a trade.
-- The stream can deliver a row one block late. The scanner counts it in the current block.
+- Rows are handled in block order. A row with an older block number is counted in the current block.
 - Tested on Base only.
